@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -13,12 +13,16 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/myblyo/typescript/issues"
   },
   "homepage": "https://github.com/myblyo/typescript#readme",
   "devDependencies": {
+    "@types/react": "^19.2.14",
     "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0"
   }
 }

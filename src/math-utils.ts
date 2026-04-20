@@ -1,4 +1,4 @@
-const numeros: number[] = [10, 20, 30, 40, 50];
+const numeros: number[] = [10, 12 , 11, 13, 50];
 
 function calcularMedia(array: number[]): number {
     if (array.length === 0) {
@@ -10,7 +10,6 @@ function calcularMedia(array: number[]): number {
 
 const media = calcularMedia(numeros);
 console.log(`La media es: ${media}`);
-
 
 function calcularMediana(array: number[]): number {
     if (array.length === 0) {
@@ -34,16 +33,36 @@ function calcularMediana(array: number[]): number {
 const mediana = calcularMediana(numeros);
 console.log(`La mediana es: ${mediana}`);
 
-function filtrarAtipicos (array: number[]): number[] {
+
+// Calcula la desviación estándar
+function calcularDesviacion(array: number[]): number | null {
     if (array.length === 0) {
-        throw new Error("El array no puede estar vacío");
+        return null;
     }
-
     const media = calcularMedia(array);
-    const desviacionEstandar = Math.sqrt(array.reduce((acc, val) => acc + Math.pow(val - media, 2), 0) / array.length);
 
-    return array.filter((val) => Math.abs(val - media) <= 2 * desviacionEstandar);
+    const suma = array.reduce((acc, val) => {
+        return acc + Math.pow(val - media, 2);
+    }, 0);
+
+    return Math.sqrt(suma / array.length);
 }
 
-const atipicos = filtrarAtipicos(numeros);
-console.log(`Los números no atípicos son: ${atipicos.join(", ")}`);
+// Filtra valores atípicos
+function filtrarAtipicos(
+    array: number[],
+    limite: number
+    ): number[] {
+    if (array.length === 0) return [];
+
+    const media = calcularMedia(array);
+    const desviacion = calcularDesviacion(array);
+
+    if (desviacion === null) return [];
+
+    return array.filter((valor) => {
+        return Math.abs(valor - media) <= limite * desviacion;
+    });
+}
+
+console.log(filtrarAtipicos(numeros, 2)); 
